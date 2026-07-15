@@ -1,0 +1,287 @@
+/* ============================================================
+   Food Rescue — Design System
+   A "market ticket" identity: this app is fundamentally about
+   issuing and claiming tickets for food, so the visual language
+   leans into that — stamped tags, dashed tear-lines, crate-label
+   typography — instead of generic dashboard styling.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap');
+
+:root{
+  --forest:#1f5c3f;
+  --leaf:#2f7d52;
+  --sprout:#6fb98f;
+  --marigold:#e8a23c;
+  --marigold-deep:#c97f1f;
+  --tomato:#d1495b;
+  --cream:#f3f6ef;
+  --paper:#fffdf8;
+  --charcoal:#232b23;
+  --muted:#6b7568;
+
+  --radius-card:18px;
+  --radius-btn:12px;
+  --shadow-soft:0 10px 28px rgba(31,92,63,.10);
+  --shadow-lift:0 18px 40px rgba(31,92,63,.20);
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; }
+}
+
+/* ---------- Base ---------- */
+
+html, body{
+  background:var(--cream);
+  color:var(--charcoal);
+  font-family:'Work Sans', sans-serif;
+}
+
+h1,h2,h3,h4,h5,h6,
+.navbar-brand,
+.page-title,
+.section-heading{
+  font-family:'Baloo 2', sans-serif;
+  font-weight:700;
+  color:var(--forest);
+}
+
+a{ color:var(--forest); }
+a:hover{ color:var(--leaf); }
+
+/* ---------- Navbar ---------- */
+
+.navbar.bg-success{
+  background:linear-gradient(120deg, var(--forest), var(--leaf)) !important;
+  box-shadow:0 2px 14px rgba(0,0,0,.14);
+}
+
+.navbar-brand{
+  font-size:1.5rem;
+  font-weight:800;
+  letter-spacing:.3px;
+  color:#fff !important;
+}
+
+.navbar-brand::before{
+  content:"🌿 ";
+}
+
+.navbar-dark .nav-link{
+  font-weight:600;
+  color:rgba(255,255,255,.92) !important;
+  position:relative;
+}
+
+.navbar-dark .nav-link.active{
+  color:#fff !important;
+}
+
+.navbar-dark .nav-link.active::after{
+  content:"";
+  position:absolute;
+  left:12px; right:12px; bottom:2px;
+  height:2px;
+  background:var(--marigold);
+  border-radius:2px;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn{
+  border-radius:var(--radius-btn);
+  font-weight:600;
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.btn-success{
+  background:var(--forest);
+  border-color:var(--forest);
+}
+
+.btn-success:hover,
+.btn-success:focus{
+  background:var(--leaf);
+  border-color:var(--leaf);
+  transform:translateY(-2px);
+  box-shadow:var(--shadow-soft);
+}
+
+.btn-success:disabled{
+  background:#a9b6ac;
+  border-color:#a9b6ac;
+  transform:none;
+  box-shadow:none;
+}
+
+.btn-outline-success{
+  border-color:var(--forest);
+  color:var(--forest);
+}
+
+.btn-outline-success:hover{
+  background:var(--forest);
+  border-color:var(--forest);
+  transform:translateY(-2px);
+}
+
+.btn-primary{
+  background:var(--marigold-deep);
+  border-color:var(--marigold-deep);
+}
+
+.btn-primary:hover{
+  background:var(--marigold);
+  border-color:var(--marigold);
+  transform:translateY(-2px);
+  box-shadow:0 10px 24px rgba(201,127,31,.25);
+}
+
+/* pickup-btn used on listing cards */
+.pickup-btn{
+  background:var(--forest) !important;
+}
+.pickup-btn:hover:not(:disabled){
+  background:var(--leaf) !important;
+  transform:translateY(-2px);
+}
+
+/* ---------- Cards, badges & the "market tag" signature ---------- */
+
+.card,
+.food-card,
+.card-box{
+  border-radius:var(--radius-card) !important;
+  box-shadow:var(--shadow-soft) !important;
+  border:none;
+}
+
+.card:hover,
+.food-card:hover{
+  box-shadow:var(--shadow-lift) !important;
+}
+
+.badge{
+  font-family:'Work Sans', sans-serif;
+  font-weight:700;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  font-size:.7rem;
+  padding:.42em .85em;
+  border-radius:6px;
+  transform:rotate(-2deg);
+  box-shadow:0 2px 0 rgba(0,0,0,.08);
+  display:inline-block;
+}
+
+.badge.bg-info{
+  background:var(--marigold) !important;
+  color:#3a2a08 !important;
+}
+
+.badge.status-pending{ background:var(--marigold) !important; color:#3a2a08; }
+.badge.status-accepted{ background:var(--forest) !important; color:#fff; }
+.badge.status-rejected{ background:var(--tomato) !important; color:#fff; }
+
+/* ---------- Alerts ---------- */
+
+.alert{
+  border-radius:14px;
+  border:none;
+}
+
+.alert-success{ background:#e4f3ea; color:var(--forest); }
+.alert-warning{ background:#fdf1de; color:#7a4e0a; }
+.alert-danger{ background:#fbe6e9; color:#8a2334; }
+.alert-info{ background:#e7f1fd; color:#1c4c8a; }
+
+/* ---------- Forms ---------- */
+
+.form-control,
+.form-select{
+  border-radius:10px;
+  border:1px solid #dfe3d8;
+  padding:.65rem .9rem;
+}
+
+.form-control:focus,
+.form-select:focus{
+  border-color:var(--sprout);
+  box-shadow:0 0 0 .2rem rgba(111,185,143,.30);
+}
+
+.form-label{
+  font-weight:600;
+  color:var(--charcoal);
+}
+
+/* Auth cards (login / register / forgot / reset) */
+.card.mx-auto,
+.card.shadow{
+  box-shadow:var(--shadow-soft) !important;
+}
+
+/* ---------- Hero (homepage) ---------- */
+
+.hero h1{
+  font-family:'Baloo 2', sans-serif;
+  font-weight:800;
+}
+
+.hero::after{
+  content:"";
+}
+
+/* ---------- Stats band ---------- */
+
+.stats{
+  background:linear-gradient(120deg, var(--forest), var(--leaf)) !important;
+}
+
+.stats h2{
+  font-family:'Baloo 2', sans-serif;
+}
+
+/* ---------- CTA band ---------- */
+
+.cta{
+  background:linear-gradient(120deg, var(--forest), var(--leaf)) !important;
+}
+
+/* ---------- Footer ---------- */
+
+footer.bg-dark{
+  background:var(--charcoal) !important;
+  border-top:3px solid var(--marigold);
+}
+
+/* ---------- Sidebar (dashboard) ---------- */
+
+.sidebar{
+  background:linear-gradient(180deg, var(--forest), #16442e) !important;
+}
+
+/* ---------- Gentle entrance animation for card grids ---------- */
+
+@keyframes fadeInUp{
+  from{ opacity:0; transform:translateY(14px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+
+.food-card,
+.card-box{
+  animation:fadeInUp .5s ease both;
+}
+
+.row .col-lg-4:nth-child(2) .food-card,
+.row .col-lg-6:nth-child(2) .food-card{ animation-delay:.06s; }
+.row .col-lg-4:nth-child(3) .food-card,
+.row .col-lg-6:nth-child(3) .food-card{ animation-delay:.12s; }
+.row .col-lg-4:nth-child(4) .food-card{ animation-delay:.18s; }
+
+/* ---------- Live dot (listings auto-refresh indicator) ---------- */
+
+.live-dot{
+  background:var(--marigold) !important;
+}

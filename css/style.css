@@ -1,0 +1,96 @@
+html{
+    scroll-behavior:smooth;
+}
+.navbar{
+    position: sticky;
+    top:0;
+    z-index:1000;
+}
+.card{
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.65),
+    rgba(0,0,0,.65)),
+    url("https://images.unsplash.com/photo-1488459716781-31db52582fe9");
+
+    background-size:cover;
+    background-position:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:3.5rem;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+}
+.stats{
+    color:white;
+}
+
+.stats h2{
+    font-size:3rem;
+    font-weight:bold;
+}
+.cta{
+    color:white;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px){
+
+    /* Hero */
+    .hero{
+        min-height: 80vh;
+        padding: 80px 20px;
+    }
+
+    .hero h1{
+        font-size: 2.3rem;
+    }
+
+    .hero p{
+        font-size: 1rem;
+    }
+
+    /* Statistics */
+    .stats .col-md-3{
+        margin-bottom: 30px;
+    }
+
+    .stats h2{
+        font-size: 2.2rem;
+    }
+
+    /* Why Donate Cards */
+    .card{
+        margin-bottom: 20px;
+    }
+
+    /* CTA */
+    .cta h2{
+        font-size: 2rem;
+    }
+
+    .cta .btn{
+        width: 100%;
+        max-width: 250px;
+    }
+
+    /* Navbar */
+    .navbar-nav{
+        text-align: center;
+        padding-top: 10px;
+    }
+}
